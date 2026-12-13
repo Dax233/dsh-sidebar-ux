@@ -63,7 +63,8 @@ dsh plugin --profile desktop remove @local/dsh-sidebar-ux
 
 ## 兼容性
 
-- DSH `0.2.1-rc.3`（桌面端，Windows 实测）；依赖以下宿主契约：
+- DSH `0.2.1-rc.3` ~ `0.3.0-rc.1`（桌面端，Windows 实测；0.3.0 升级后 14 条 DOM 选择器与
+  `remote.session` 门面逐项复核仍在）；依赖以下宿主契约：
   - 行标记 `[data-row-key="session:<id>"]` / `[data-row-key="workspace:<id>"]` 与行内 `…` 触发按钮；
   - `ctx.sessions`（`list` 快照、`scope(id)`）、`ctx.conversation.input.for(actx)`（`caretSpan` / `snapshot.draftRev` / `insertReference` / `notify`）；
   - `ctx.workspaces.list` 快照的 `workspaceId` / `path`；
@@ -85,7 +86,8 @@ node --check index.js
 node --test tests/sidebar-ux.test.mjs
 ```
 
-已在隔离的真实 DSH Web 实例（同版本 `0.2.1-rc.3`，独立 `DSH_HOME` + 真实浏览器）中逐项验证：
+已在隔离的真实 DSH Web 实例（`0.2.1-rc.3`，独立 `DSH_HOME` + 真实浏览器）中逐项验证；
+0.3.0-rc.1 升级后复核了 14 条选择器（只换哈希前缀，`[class*="itemLabel"]` 等照常命中）与菜单锚点：
 
 1. 右键会话行 → 菜单项为「置顶会话 / 重命名 / 分叉会话 / 归档会话 / 复制 Session ID」；
 2. 右键工作区行 → 菜单为「重命名 / **在文件资源管理器中打开** / 删除工作区」，点击后 Host 返回 `{"opened":true}` 且菜单关闭；
